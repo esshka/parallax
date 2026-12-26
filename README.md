@@ -1,5 +1,7 @@
 # Parallax
 
+**[Visit the Parallax website](https://esshka.github.io/parallax/)** · [Interactive dashboard demo](https://esshka.github.io/parallax/demo/dashboard.html) · [MIT License](LICENSE)
+
 **Find out what would change your conclusion.** Parallax is a skill and plugin for Codex and Claude Code. Give it a question, evidence and constraints. It compares alternatives, explains the strongest objection to each and builds an interactive dashboard you can open offline.
 
 The included [support backlog example](plugins/parallax/skills/parallax/references/example.json) puts a specialist rotation just ahead of contractors. Uncheck **Budget remaining** in the dashboard and contractors take the lead. The original recommendation stays visible so you can see which preference drove it.
@@ -125,7 +127,7 @@ The [analysis playbook](plugins/parallax/skills/parallax/references/playbook.md)
 
 Open [docs/index.html](docs/index.html) in a browser for a local preview. The site includes the fictional example and works without a build step.
 
-To publish after pushing to GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, then save. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). On a standard GitHub project URL, the site derives the marketplace address from the owner and repository name. Local previews and custom domains show checkout-based commands.
+GitHub Pages publishes [the live site](https://esshka.github.io/parallax/) from `/docs` on `main`. On a standard GitHub project URL, the site derives the marketplace address from the owner and repository name. Local previews and custom domains show checkout-based commands.
 
 To refresh the public demo after changing the renderer, run the following from the repository root. Use only fictional data in `docs/`.
 
