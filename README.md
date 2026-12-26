@@ -6,33 +6,41 @@
 
 The included [support backlog example](plugins/parallax/skills/parallax/references/example.json) puts a specialist rotation just ahead of contractors. Uncheck **Budget remaining** in the dashboard and contractors take the lead. The original recommendation stays visible so you can see which preference drove it.
 
-## Install
+## Install from GitHub
 
 You need Codex or Claude Code and Python 3.9+ on the machine that generates the dashboard. The renderer uses only the Python standard library. Viewing a generated report requires a browser with JavaScript enabled.
 
-Choose **one** installation method per agent. The commands below run from the root of a local checkout of this repository in a macOS or Linux shell.
+Run the commands for your agent from any directory. The CLI fetches Parallax directly from GitHub. No manual clone is required.
 
 ### Codex plugin
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add esshka/parallax
 codex plugin add parallax@parallax-tools
-codex plugin list --marketplace parallax-tools
 ```
 
-Start a fresh Codex session in the project you want to analyze. Invoke **`$parallax:parallax`**. In a desktop client with the Plugins Directory, you can also select the Parallax marketplace and install the plugin there. See the [Codex plugin guide](https://developers.openai.com/plugins/build/plugins).
+Run `codex plugin list --marketplace parallax-tools` to check that Parallax is installed and enabled. Start a fresh Codex session and invoke **`$parallax:parallax`**. See the [Codex plugin guide](https://developers.openai.com/plugins/build/plugins).
 
 ### Claude Code plugin
 
+Use the HTTPS command to register the marketplace and install the plugin in one step.
+
 ```sh
-claude plugin marketplace add "$PWD"
-claude plugin install parallax@parallax-tools
-claude plugin details parallax@parallax-tools
+claude plugin install parallax --marketplace https://github.com/esshka/parallax.git
 ```
 
-Start a fresh Claude Code session and invoke **`/parallax:parallax`**. For a single session without registering the marketplace, run `claude --plugin-dir ./plugins/parallax` from this checkout. See the [Claude Code plugin guide](https://code.claude.com/docs/en/plugins).
+If your CLI lacks the `--marketplace` option, run these two commands instead.
 
-Both local marketplaces point to this checkout. Keep it in place. The first `parallax` in the command identifies the plugin and the second identifies its skill.
+```sh
+claude plugin marketplace add esshka/parallax
+claude plugin install parallax@parallax-tools
+```
+
+Run `claude plugin details parallax@parallax-tools` to check that the plugin provides the `parallax` skill. Start a fresh Claude Code session and invoke **`/parallax:parallax`**. See the [Claude Code plugin guide](https://code.claude.com/docs/en/plugins).
+
+## Local alternatives
+
+If you installed from GitHub, skip to [usage examples](#usage-examples). For development, run the commands below from the root of a local checkout in a macOS or Linux shell. To try the Claude Code plugin for one session, run `claude --plugin-dir ./plugins/parallax`.
 
 ### Standalone skill
 
