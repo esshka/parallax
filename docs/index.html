@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="Compare competing explanations, test tradeoffs and inspect the evidence in an interactive dashboard. An analysis skill for Codex and Claude Code.">
+  <title>Parallax — Structured analysis for Codex and Claude Code</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="wrap">
+    <a class="wordmark" href="#main"><img width="39" height="39" src="mark.svg" alt="">Parallax</a>
+    <nav aria-label="Main">
+      <a href="#example">Live example</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="header-link" data-repo href="demo/dashboard.html" target="_blank" rel="noopener">Open dashboard <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-text">
+        <p class="kicker"><span class="beacon"></span>For Codex &amp; Claude Code</p>
+        <h1 id="headline">What would<br>change your<br><em>mind?</em></h1>
+        <p class="lede">Parallax turns a question and your evidence into an interactive dashboard. Compare explanations, adjust assumptions and see when the answer changes.</p>
+        <div class="buttons">
+          <a class="button solid" href="#install">Install Parallax <span aria-hidden="true">↓</span></a>
+          <a class="button outline" href="#example">Try the example <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <figure class="instrument">
+        <svg viewBox="0 0 640 530" aria-hidden="true" id="lens">
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="8" cy="8" r=".85" fill="#a8b7ab" opacity=".66"/>
+            </pattern>
+            <radialGradient id="fade"><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+            <mask id="vignette"><rect width="640" height="530" fill="url(#fade)"/></mask>
+          </defs>
+          <rect width="640" height="530" fill="url(#dots)" mask="url(#vignette)"/>
+          <g fill="none" stroke="#92a79b" stroke-width=".85">
+            <circle cx="320" cy="265" r="232" stroke-dasharray="2 5"/>
+            <circle cx="320" cy="265" r="204" opacity=".52"/>
+            <path d="M20 265H620M320 10V520" stroke-dasharray="6 5" opacity=".68"/>
+            <path d="M19 40h16m-8-8v16m578-8h16m-8-8v16M19 490h16m-8-8v16m578-8h16m-8-8v16"/>
+          </g>
+          <g id="marks"></g>
+          <g id="form" stroke-linejoin="round" fill="#f8f7ef"></g>
+          <g id="sight">
+            <path stroke="#c95d32" stroke-width="1.25" d="M53 265H587"/>
+            <circle cx="53" cy="265" r="5" fill="#d26034"/>
+            <circle cx="587" cy="265" r="5" fill="#d26034"/>
+            <circle cx="320" cy="265" r="11" stroke="#c95d32" stroke-width="1.5" fill="none"/>
+            <circle cx="320" cy="265" r="3.8" fill="#d26034"/>
+          </g>
+        </svg>
+        <figcaption>
+          <label for="angle">View angle</label>
+          <input id="angle" type="range" min="-60" max="60" value="24">
+          <output for="angle" id="degrees">24°</output>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="demo" id="example" aria-labelledby="example-title">
+      <div class="wrap">
+        <div class="eyebrow"><span>01 / Live example</span><span>Fictional case</span></div>
+        <div class="demo-intro">
+          <h2 id="example-title">One priority.<br><em>A different decision.</em></h2>
+          <div>
+            <p>A support team has six weeks and $12,000 to clear a backlog. How much does it matter to keep money in reserve?</p>
+            <a href="demo/dashboard.html" target="_blank" rel="noopener" class="inline">Explore the full dashboard <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="control">
+            <div class="line"><label for="budget">Budget remaining</label><output for="budget" id="weight">4 / 5</output></div>
+            <input id="budget" type="range" min="0" max="5" step="1" value="4">
+            <div class="line scale"><span>Ignore reserve</span><span>Top priority</span></div>
+            <p id="explain">A specialist rotation preserves enough budget to edge out contractors.</p>
+            <button type="button" class="under" id="flip">Remove this preference <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="scores">
+            <div class="line"><span class="mono">Weighted scores</span><span class="mono">Out of 100</span></div>
+            <div id="comparison" role="status" aria-live="polite" aria-atomic="true"></div>
+            <p class="fine">Scores reflect priorities. The $12,000 cap always applies.</p>
+          </div>
+        </div>
+        <div class="outputs">
+          <span>Every analysis includes</span>
+          <a href="demo/dashboard.html">Dashboard <small>HTML ↗</small></a>
+          <a href="demo/brief.md" download>Brief <small>MD ↓</small></a>
+          <a href="demo/analysis.json" download>Editable case <small>JSON ↓</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflows wrap" id="workflows" aria-labelledby="workflows-title">
+      <div class="eyebrow"><span>02 / Workflows</span><span>Four ways to ask</span></div>
+      <div class="work-inner">
+        <div>
+          <h2 id="workflows-title">Start with<br><em>a question.</em></h2>
+          <p>Use your own words. Parallax chooses a method, separates evidence from assumptions and identifies the next useful check.</p>
+        </div>
+        <div id="modes">
+          <details open name="mode">
+            <summary>Diagnose <span>What happened?</span></summary>
+            <p>Compare competing explanations against the same evidence. Inspect contradictory reports and identify the missing observation that could separate two likely causes.</p>
+            <blockquote>Checkout completions fell by a third after a redesign, but settled orders barely changed. How do we tell lost sales from lost tracking events?</blockquote>
+          </details>
+          <details name="mode">
+            <summary>Decide <span>What should we do?</span></summary>
+            <p>Separate hard requirements from preferences. Compare feasible options, then change one priority and see which tradeoff decides the outcome.</p>
+            <blockquote>Compare a specialist rotation, contractors and self-service guides. We need to start in two weeks and stay under $12,000. What if engineering time matters most?</blockquote>
+          </details>
+          <details name="mode">
+            <summary>Forecast <span>What might happen?</span></summary>
+            <p>Define an event, a deadline and how to verify the outcome. Compare similar cases and record what would make you revise the forecast.</p>
+            <blockquote>Can the garden open by May 30? Five of eight comparable projects opened on time. Our site is ready but the inspection is pending. When should we reserve a backup?</blockquote>
+          </details>
+          <details name="mode">
+            <summary>Review <span>What did we know then?</span></summary>
+            <p>Reconstruct the original evidence before looking at what happened later. Judge the reasoning separately from the outcome.</p>
+            <blockquote>Using our May 8 forecast, assess the opening decision. We learned on May 14 that the earliest inspection was June 1. What could we reasonably have predicted?</blockquote>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="eyebrow"><span>03 / Installation</span><span>Python 3.9+</span></div>
+        <div class="install-inner">
+          <div>
+            <h2 id="install-title">Bring Parallax<br><em>to your agent.</em></h2>
+            <p id="setup-note">Run these commands from the root of your Parallax checkout. Start a new session in the project you want to analyze.</p>
+            <p class="fine">The renderer uses the Python standard library. Reports open in your browser without a server. Each dashboard includes its source data, so review it before sharing.</p>
+          </div>
+          <div>
+            <div class="switch" role="group" aria-label="Choose an agent">
+              <button type="button" data-agent="codex" aria-pressed="true">Codex</button>
+              <button type="button" data-agent="claude" aria-pressed="false">Claude Code</button>
+            </div>
+            <div class="terminal">
+              <div class="line"><span class="mono">Terminal</span><button class="copy" data-copy="command">Copy</button></div>
+              <pre><code id="command">codex plugin marketplace add "$PWD"
+codex plugin add parallax@parallax-tools</code></pre>
+              <div class="line"><span class="mono" id="prompt-label">In Codex</span><button class="copy" data-copy="prompt">Copy</button></div>
+              <pre><code id="prompt"></code></pre>
+            </div>
+            <p class="fine" id="copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="#main"><img width="30" height="30" src="mark.svg" alt="">Parallax</a>
+    <p>Inspired by Richards J. Heuer, Jr.’s <cite>Psychology of Intelligence Analysis</cite>.</p>
+    <a class="inline" href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -120,3 +120,19 @@ python3 "$skill/scripts/render.py" "$skill/references/example.json" --output-dir
 Open `demo/dashboard.html` in your browser. To try a saved scenario, replace the JSON input with your downloaded file and choose a fresh output directory. Use `--check` to validate and preview scores without writing files. Use `--replace` only when you intend to overwrite generated reports.
 
 The [analysis playbook](plugins/parallax/skills/parallax/references/playbook.md) adapts methods from Richards J. Heuer, Jr.’s *Psychology of Intelligence Analysis*. The [case format](plugins/parallax/skills/parallax/references/format.md) documents Parallax’s scoring rules, inputs and uncertainty bounds.
+
+## GitHub Pages
+
+Open [docs/index.html](docs/index.html) in a browser for a local preview. The site includes the fictional example and works without a build step.
+
+To publish after pushing to GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, then save. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). On a standard GitHub project URL, the site derives the marketplace address from the owner and repository name. Local previews and custom domains show checkout-based commands.
+
+To refresh the public demo after changing the renderer, run the following from the repository root. Use only fictional data in `docs/`.
+
+```sh
+skill=plugins/parallax/skills/parallax
+cp "$skill/references/example.json" docs/demo/analysis.json
+python3 "$skill/scripts/render.py" docs/demo/analysis.json --replace
+```
+
+If you change the sample criteria or ratings, update the comparison in [docs/site.js](docs/site.js) to match.
