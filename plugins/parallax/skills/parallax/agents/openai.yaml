@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parallax"
+  short_description: "Analyze decisions and evidence in an interactive dashboard"
+  default_prompt: "Use $parallax to assess my problem, test alternatives, and build an interactive dashboard."

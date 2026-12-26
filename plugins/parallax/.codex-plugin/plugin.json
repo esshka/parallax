@@ -1,0 +1,18 @@
+{
+  "name": "parallax",
+  "version": "0.1.0",
+  "description": "Compare explanations, weigh decisions and test forecasts in an interactive offline dashboard.",
+  "author": { "name": "Parallax contributors" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Parallax",
+    "shortDescription": "Test what would change your conclusion",
+    "longDescription": "Compare alternatives, inspect sources and adjust assumptions in an offline dashboard. Includes a Markdown brief and editable case data.",
+    "category": "Productivity",
+    "brandColor": "#096956",
+    "defaultPrompt": [
+      "Compare my options and show which assumptions change the decision.",
+      "Investigate the evidence for competing explanations and build a dashboard."
+    ]
+  }
+}

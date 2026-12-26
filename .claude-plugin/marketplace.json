@@ -1,0 +1,12 @@
+{
+  "name": "parallax-tools",
+  "owner": { "name": "Parallax contributors" },
+  "metadata": { "description": "Parallax tools for structured analysis and interactive decision dashboards." },
+  "plugins": [
+    {
+      "name": "parallax",
+      "source": "./plugins/parallax",
+      "description": "Compare explanations, weigh decisions and test forecasts in an interactive offline dashboard."
+    }
+  ]
+}
