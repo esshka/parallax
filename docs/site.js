@@ -111,6 +111,51 @@ get('flip').addEventListener('click', () => {
 });
 updateScores();
 
+// Conflict marks from demo/diagnose/analysis.json. A strong conflict is 2. The case also has an
+// assumption, included in `fixed`, and an open question that could add up to 2 points to any explanation.
+const facts = [['fact-completions', 2], ['fact-payments', 4], ['fact-test', 1]];
+const explanations = [
+  {label: 'Reporting loss alone', marks: [0, 0, 0], fixed: 0},
+  {label: 'Reporting loss and real decline', marks: [0, 0, 0], fixed: 1},
+  {label: 'Real decline alone', marks: [0, 1, 1], fixed: 0},
+  {label: 'Full checkout outage', marks: [2, 2, 1], fixed: 0}
+];
+const unknown = 2, widest = 7;
+const causes = explanations.map(({label}) => {
+  const row = document.createElement('div');
+  row.className = 'score';
+  row.innerHTML = '<div class="line"><span></span><strong></strong></div><div class="track"><div class="fill"></div><div class="unknown"></div></div>';
+  row.querySelector('span').textContent = label;
+  get('explanations').append(row);
+  return row;
+});
+function updateDiagnosis() {
+  const [completions, payments, test] = facts.map(([id]) => get(id).checked);
+  const on = [completions, payments, test];
+  const results = explanations.map(({marks, fixed}) => ({
+    low: marks.reduce((sum, mark, i) => sum + (on[i] ? mark * facts[i][1] : 0), fixed),
+    rejected: marks.some((mark, i) => on[i] && mark === 2)
+  }));
+  const best = Math.min(...results.filter(r => !r.rejected).map(r => r.low + unknown));
+  results.forEach(({low, rejected}, i) => {
+    const row = causes[i];
+    row.classList.toggle('weaker', !rejected && low > best);
+    row.classList.toggle('rejected', rejected);
+    row.querySelector('strong').textContent = rejected ? 'Rejected' : low + '–' + (low + unknown);
+    row.querySelector('.fill').style.width = (rejected ? 0 : low / widest * 100) + '%';
+    row.querySelector('.unknown').style.width = (rejected ? 0 : unknown / widest * 100) + '%';
+  });
+  get('reading').textContent = payments
+    ? (completions && !test
+      ? 'One test run changes little. The payment count still does the work.'
+      : 'Almost as many orders were paid. A real decline alone is a weak explanation, and a full outage is rejected.')
+    : completions
+      ? 'Without the payment count, a real decline is back in play. The outage stays rejected, because 160 checkouts went through.'
+      : 'Without both counts, no explanation is weaker. Even a full outage is possible again.';
+}
+facts.forEach(([id]) => get(id).addEventListener('change', updateDiagnosis));
+updateDiagnosis();
+
 // For a GitHub project page, derive the marketplace source from the publishing URL.
 // Local previews and custom domains use the checkout-based installation commands.
 function projectSource() {

@@ -153,4 +153,4 @@ python3 "$skill/scripts/render.py" docs/demo/diagnose/analysis.json --replace
 
 Run the renderer tests with `python3 -B -m unittest discover -s tests`.
 
-If you change the sample criteria or ratings, update the comparison in [docs/site.js](docs/site.js) to match.
+If you change the ratings or weights in either sample, update the matching example in [docs/site.js](docs/site.js).
