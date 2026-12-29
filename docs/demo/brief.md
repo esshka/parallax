@@ -86,11 +86,13 @@ Source · Fictional allocation plan · April 10
 
 ## Removing one row at a time
 
-- Without row 1 → Highest score · Self-service guides — Specialist rotation 68.2 · Short-term contractors 52.3 · Self-service guides 75.0
-- Without row 2 → Highest score · Short-term contractors — Specialist rotation 68.8 · Short-term contractors 81.3 · Self-service guides 45.8
-- Without row 3 → Highest score · Self-service guides — Specialist rotation 63.5 · Short-term contractors 65.4 · Self-service guides 67.3
-- Without row 4 → No clear lead — Specialist rotation 73.2 · Short-term contractors 73.2 · Self-service guides 53.6
+- Without row 1 → **Highest score · Self-service guides** — Specialist rotation 68.2 · Short-term contractors 52.3 · Self-service guides 75.0
+- Without row 2 → **Highest score · Short-term contractors** — Specialist rotation 68.8 · Short-term contractors 81.3 · Self-service guides 45.8
+- Without row 3 → **Highest score · Self-service guides** — Specialist rotation 63.5 · Short-term contractors 65.4 · Self-service guides 67.3
+- Without row 4 → **No clear lead** — Specialist rotation 73.2 · Short-term contractors 73.2 · Self-service guides 53.6
 - Without row 5 → Highest score · Specialist rotation — Specialist rotation 76.8 · Short-term contractors 62.5 · Self-service guides 57.1
+
+Bold marks a changed result.
 
 ## Assumptions and bias checks
 

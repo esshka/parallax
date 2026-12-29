@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "illustrative": true,
+  "mode": "forecast",
+  "title": "The community garden opening",
+  "question": "Will the garden open to the public by May 30, and should the organizers reserve a fallback venue?",
+  "as_of": "2026-05-08",
+  "scope": "Fictional planning exercise. The free fallback reservation expires May 12. Inspections and site access matter more than a small volunteer shortfall. Weighting reflects that judgment.",
+  "judgment": {
+    "summary": "Reserve the fallback venue. An on-time opening looks somewhat more likely than not (50–70%), but the inspection slot is still unconfirmed.",
+    "confidence": "low",
+    "rationale": "A ready site and the record of similar projects favor May 30. The opening date still depends on a booking the team does not control. The backup reservation costs nothing.",
+    "caveat": "Only eight projects are comparable. A missed inspection could push the opening past the deadline even if all volunteers arrive."
+  },
+  "forecast": {
+    "event": "The garden admits the public for at least one scheduled opening by May 30 at 18:00 local time.",
+    "deadline": "2026-05-30",
+    "resolution": "Use the dated opening log and public schedule. A private preview or a fallback event elsewhere does not count. Leave unresolved if the log is unavailable.",
+    "base_rate": "Five of eight similar gardens in the fictional program opened by their advertised dates. The sample is small and inspection lead times varied.",
+    "estimate": "50–70% for an opening by May 30. The historical 5 of 8 (63%) is the starting point. The range stays wide because the inspection date is open and the sample is small."
+  },
+  "alternatives": [
+    {
+      "id": "open",
+      "label": "On-time opening",
+      "case": "Site preparation is ahead of the previous three projects and an inspector could visit in time.",
+      "challenge": "The inspection office has made no commitment.",
+      "likelihood": [
+        50,
+        70
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Delayed opening",
+      "case": "A scheduling delay or a shortage of trained hosts could prevent opening.",
+      "challenge": "Finishing construction early leaves three weeks to deal with delays.",
+      "likelihood": [
+        30,
+        50
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "kind": "observation",
+      "label": "Site work signed off three weeks early",
+      "source": "Fictional construction report · May 8",
+      "weight": 3,
+      "ratings": {
+        "open": "fit",
+        "late": "fit"
+      },
+      "why": "A finished site removes one obstacle. Both outcomes remain compatible because a delay could arise from other causes."
+    },
+    {
+      "kind": "observation",
+      "label": "One of two required hosts confirmed",
+      "source": "Fictional volunteer roster · May 8",
+      "weight": 1,
+      "ratings": {
+        "open": "conflict",
+        "late": "fit"
+      },
+      "why": "The unfilled position weighs weakly against opening on time. The team has three weeks to recruit another host."
+    },
+    {
+      "kind": "inference",
+      "label": "Similar gardens open on time somewhat more often than not",
+      "source": "Fictional program record, 5 of 8 comparable openings on time",
+      "weight": 1,
+      "ratings": {
+        "open": "fit",
+        "late": "conflict"
+      },
+      "why": "The prior frequency drives the estimate, so it belongs in the matrix. Eight cases are few and lead times varied, so it carries the lowest weight."
+    },
+    {
+      "kind": "gap",
+      "label": "Inspection date pending",
+      "source": "Fictional permit coordinator note · May 8",
+      "weight": 5,
+      "ratings": {
+        "open": null,
+        "late": null
+      },
+      "why": "The date matters more than the roster because the garden cannot open without sign-off. A pending request does not establish a delay."
+    }
+  ],
+  "checks": [
+    {
+      "risk": "Treating a small reference class as a precise prediction",
+      "test": "Five of eight is only a weak prior. With all rows active, both outcomes span 1–6 conflict points. Without the prior, on-time opening spans 1–6 and delayed opening 0–5. The open inspection question outweighs either row."
+    },
+    {
+      "risk": "Conflating the prediction with the action",
+      "test": "The fallback is free until May 12. It is worth reserving even if an on-time opening is the more likely outcome."
+    }
+  ],
+  "actions": [
+    {
+      "when": "May 11",
+      "action": "Reserve the free fallback and confirm inspection availability.",
+      "trigger": "If there is no slot by May 27, revise toward delay and prepare the backup announcement."
+    },
+    {
+      "when": "May 30 at 18:00 local time",
+      "action": "Resolve the event from the opening log and public schedule.",
+      "trigger": "If evidence is incomplete, keep the forecast unresolved and request the missing record."
+    }
+  ]
+}
