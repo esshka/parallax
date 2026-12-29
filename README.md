@@ -104,19 +104,23 @@ June 2. Judge the original decision using only information available on May 8,
 then explain what the outcome teaches us. Preserve the original forecast.
 ```
 
+### Send a dashboard change back to the agent
+
+Change weights or ratings in the dashboard and select **Copy for agent**. Paste the text into the chat. It names the case folder, your changes and their effect. The agent checks each change and tells you if the conclusion should move.
+
 ## Read and revise an analysis
 
 The agent creates a case directory such as `analyses/checkout/` with three files.
 
 | File | Use |
 | --- | --- |
-| `dashboard.html` | Open locally. Inspect sources, change weights, remove evidence and compare the result with the original judgment. |
+| `dashboard.html` | Open locally. Inspect sources, change weights or ratings, remove evidence and compare the result with the original judgment. |
 | `brief.md` | Read the conclusion, uncertainty, competing accounts and next checks. |
 | `analysis.json` | Edit the underlying case or pass it back to the agent for a revision. |
 
-Decision scores reflect weighted preferences on a 0–100 scale. In the other modes, fewer conflict points mean fewer weighted contradictions. Ranges show how unknown inputs could affect the comparison. **These scores do not measure probability.**
+Decision scores reflect weighted preferences on a 0–100 scale. In the other modes, fewer conflict points mean fewer weighted contradictions. The report names the weaker explanations and marks those the evidence rules out. Ranges show how unknown inputs could affect the comparison. **These scores do not measure probability.** The agent states its judged likelihood for each explanation separately, as a percent range.
 
-**Save scenario** downloads the original case with your chosen weights. Reopen it with the renderer or ask the agent to reassess the conclusion. The HTML embeds the entire case, including filtered rows and source details. Review it before sharing.
+**Save scenario** downloads the original case with your chosen weights and ratings. Reopen it with the renderer or ask the agent to reassess the conclusion. The HTML embeds the entire case, including filtered rows and source details. Review it before sharing.
 
 ## Try the renderer without an agent
 
@@ -127,7 +131,7 @@ skill=plugins/parallax/skills/parallax
 python3 "$skill/scripts/render.py" "$skill/references/example.json" --output-dir demo
 ```
 
-Open `demo/dashboard.html` in your browser. To try a saved scenario, replace the JSON input with your downloaded file and choose a fresh output directory. Use `--check` to validate and preview scores without writing files. Use `--replace` only when you intend to overwrite generated reports.
+Open `demo/dashboard.html` in your browser. For a diagnosis, use `references/example-diagnose.json` and a different output directory. To test a change without opening the dashboard, run with `--check --try "2=0"`, which removes row 2. To try a saved scenario, replace the JSON input with your downloaded file and choose a fresh output directory. Use `--check` to validate and preview scores without writing files. Use `--replace` only when you intend to overwrite generated reports.
 
 The [analysis playbook](plugins/parallax/skills/parallax/references/playbook.md) adapts methods from Richards J. Heuer, Jr.’s *Psychology of Intelligence Analysis*. The [case format](plugins/parallax/skills/parallax/references/format.md) documents Parallax’s scoring rules, inputs and uncertainty bounds.
 
@@ -142,7 +146,11 @@ To refresh the public demo after changing the renderer, run the following from t
 ```sh
 skill=plugins/parallax/skills/parallax
 cp "$skill/references/example.json" docs/demo/analysis.json
+cp "$skill/references/example-diagnose.json" docs/demo/diagnose/analysis.json
 python3 "$skill/scripts/render.py" docs/demo/analysis.json --replace
+python3 "$skill/scripts/render.py" docs/demo/diagnose/analysis.json --replace
 ```
+
+Run the renderer tests with `python3 -B -m unittest discover -s tests`.
 
 If you change the sample criteria or ratings, update the comparison in [docs/site.js](docs/site.js) to match.

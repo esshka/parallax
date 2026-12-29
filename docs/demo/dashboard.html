@@ -38,6 +38,12 @@ a{color:var(--green);text-underline-offset:3px}
 .meta .eyebrow{border-right:1px solid #aebfba;padding-right:12px}
 .intro{padding:34px 0 22px}
 #question{font-size:18px;color:var(--slate);margin-top:10px}
+#related{margin-top:10px}
+#live{display:flex;flex-direction:column}
+#first{margin-top:auto;border-top:1px solid var(--rule);padding-top:14px}
+#first p{margin-top:5px;font-size:14px}
+#note{margin-bottom:14px}
+#measure{margin-bottom:14px}
 nav{gap:24px;overflow:auto;white-space:nowrap;border-bottom:1px solid #cdd8ce;padding-bottom:12px;font-size:14px;font-weight:600}
 nav a{text-decoration:none;color:var(--slate)}
 nav a:hover{color:var(--green);text-decoration:underline}
@@ -100,6 +106,20 @@ td.score{text-align:center}
 .r3{background:#e0f1e6;color:#24654e}
 .r1{background:#fbead8;color:#884421}
 .r0,.rconflict{background:#ffdbce;color:#90351d}
+.rstrong-conflict{background:#f0a891;color:#5c1a0b}
+select.rating{border:1px solid transparent;max-width:100%;field-sizing:content;line-height:1.3}
+select.rnull{border:1px dashed #b8c4c1}
+.swing{display:inline-block;margin:5px 0 0 31px;padding:2px 7px;border-radius:5px;background:#fce4bb;color:#80431b;font-size:11px;font-weight:600}
+#likelihood{margin:0 0 16px}
+#likelihood .spread{font-size:14px;gap:5px;margin-top:9px}
+#likelihood output{font:600 14px ui-monospace,Menlo,monospace}
+.chance{position:relative;height:7px;margin-top:4px;border-radius:4px;background:#c9dcd0}
+.chance span{position:absolute;inset:0 auto;min-width:4px;border-radius:4px;background:var(--green)}
+dialog{width:min(640px,92vw);border:1px solid var(--rule);border-radius:14px;padding:22px;background:var(--paper);color:inherit}
+dialog textarea{width:100%;height:46vh;margin:12px 0;font:13px/1.5 ui-monospace,Menlo,monospace}
+select.rating.edited{box-shadow:0 0 0 2px #c98d37}
+th.asidehead:first-child{width:auto;text-transform:none;letter-spacing:0;padding-top:22px}
+#screened{margin-top:14px}
 .rnull{border:1px dashed #b8c4c1;background:#fff;color:#596467}
 .extra td{background:#f7f8f4;padding:16px 24px}
 .extra div{max-width:min(82ch,78vw)}
@@ -147,14 +167,21 @@ h1{font-size:34px}
 .test{grid-template-columns:1fr auto}
 .test strong{grid-column:1/-1}
 .meta{gap:7px}.meta .eyebrow{border:0;padding-right:0}nav{gap:7px 12px;font-size:12px}
-.scroll{margin-left:-9px;margin-right:-9px}
-th:first-child{min-width:156px}th.alt{min-width:94px}td,th{padding:10px 7px}
-input[type=range]{width:67px}
+.scroll{margin-left:0;margin-right:0}
+table,tbody,tr.extra,.extra td,#asideHead,.asidehead{display:block}
+thead{display:none}
+tr.entry{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);padding:12px 0}
+.entry td{border:0;padding:5px 0}
+.entry td:nth-child(-n+2){grid-column:1/-1}
+.entry .weight{padding-left:27px}
+.entry td.score{text-align:left;font-size:12px;color:var(--slate)}
+td.score:before{content:attr(data-label);display:block;margin-bottom:3px}
+input[type=range]{width:150px}
 }
 @media print{
 body,header{background:white;color:black}
 main,header>div{width:100%}
-#comparisonNotice,nav,button:not(.rowname button),.actions,select,input,.marker,.legend,footer a{display:none}
+#comparisonNotice,nav,button:not(.rowname button),.actions,select:not(.rating),input,.marker,.legend,footer a{display:none}
 #overview,.twocol,.grid{display:block}
 .panel,.card{margin:10px 0;background:white!important}
 .card,.test,.block,tr{break-inside:avoid}
@@ -164,6 +191,8 @@ td,th,th.alt,.rating,.rowname button{min-width:0!important;padding:4px 2px;font-
 th:first-child{width:25%}
 th:nth-child(2){width:10%}
 .rowname button:after{display:none}
+select.rating{appearance:none;field-sizing:fixed;width:100%;text-align:center}
+.eyebrow,h2,.toolbar{break-after:avoid}
 .extra div{max-width:none}
 [hidden].extra,[hidden].entry{display:table-row!important}
 }
@@ -172,19 +201,19 @@ th:nth-child(2){width:10%}
 <body>
 <header><div>
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#95b6ac" fill="none"/><path d="M28 7 21 21 7 29 15 15Z" fill="#e1f3ae"/><path d="M7 29 15 15 21 21Z" fill="#8abcd0"/><circle cx="18" cy="18" r="2.3" fill="#102f31"/></svg>Parallax</div>
-<div class="actions"><button id="reset">Reset weights</button><button id="print">Print brief</button><button id="save" class="primary">Save scenario ↓</button></div>
+<div class="actions"><button id="reset">Reset changes</button><button id="print">Print brief</button><button id="agent">Copy for agent</button><button id="save" class="primary">Save scenario ↓</button></div>
 </div></header>
 <main>
 <div class="intro">
 <div class="meta"><span class="eyebrow" id="mode"></span><span id="cutoff"></span></div>
-<h1 id="title"></h1><p id="question"></p>
+<h1 id="title"></h1><p id="question"></p><p id="related" class="small" hidden></p>
 </div>
 <nav aria-label="Report sections"><a href="#overview">Overview</a><a href="#matrix">Matrix</a><a href="#options">Alternatives</a><a href="#stress">Sensitivity</a><a href="#next">Next steps</a></nav>
 <noscript>Enable JavaScript to use the comparison or read the accompanying brief.md.</noscript>
 <section id="overview">
 <div id="verdict" class="panel">
 <div class="spread"><span class="eyebrow">Original judgment</span><span id="confidence" class="tag"></span></div>
-<h2 id="summary"></h2><p id="rationale"></p><p id="caveat" class="warning"></p>
+<h2 id="summary"></h2><div id="likelihood" hidden></div><p id="rationale"></p><p id="caveat" class="warning"></p>
 </div>
 <div class="panel" id="live">
 <div class="spread"><span class="eyebrow" id="metric"></span><span class="tag" id="status"></span></div>
@@ -193,98 +222,122 @@ th:nth-child(2){width:10%}
 <div class="legend"><span><i class="base"></i>Original value</span><span><i class="stripe"></i>Unknown range</span><span id="count"></span></div>
 <p id="measure" class="small"></p>
 <p id="note" class="small"></p>
+<div id="first"></div>
 </div>
 </section>
 <details id="scope"><summary>Scope and calculation</summary><p id="context"></p><p class="details" id="how"></p></details>
 <section id="extra" class="panel" hidden></section>
 <section id="matrix" class="panel">
 <div class="toolbar"><div><span id="rowcount" class="eyebrow"></span><h2 id="matrixTitle"></h2></div>
-<div class="flex"><select aria-label="Filter rows" id="filter"><option value="all">All rows</option><option value="diff">Different ratings</option><option value="gaps">Unknown ratings</option><option value="changed">Changed weights</option></select><button id="sources">Show sources</button></div></div>
-<p class="small">Select a row name to see its source and rationale. Uncheck a row to remove it, or adjust its weight from 1 to 5. Filters only change the view.</p>
+<div class="flex"><select aria-label="Filter rows" id="filter"><option value="all">All rows</option><option value="diff">Different ratings</option><option value="gaps">Unknown ratings</option><option value="changed">Changed rows</option></select><button id="sources">Show sources</button></div></div>
+<p class="small">Select a row name to see its source and rationale. Uncheck a row to remove it, or adjust its weight from 1 to 5. Change a rating to test a different interpretation. Filters only change the view.</p>
 <div id="comparisonNotice" hidden><span id="noticeText" aria-live="polite"></span><a href="#overview">View scores ↑</a><button id="clear">Reset</button></div>
-<div class="scroll" tabindex="0" aria-label="Comparison matrix"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll" tabindex="0" aria-label="Comparison matrix"><table><thead id="head"></thead><tbody id="rows"></tbody><tbody id="aside"></tbody></table></div>
 <p id="empty" hidden>No rows match this filter.</p><p id="legendText" class="small"></p>
 </section>
-<section id="options"><div class="heading"><span class="eyebrow">Case and challenge</span><h2>Alternatives</h2></div><div class="grid" id="cards"></div></section>
-<section id="stress" class="panel"><div class="toolbar"><div><span class="eyebrow">Sensitivity</span><h2>What changes the result?</h2></div><a href="#overview">View comparison ↑</a></div><p class="small">Each test removes one active row from the current comparison. Try it to see the effect. Reset weights to restore the original analysis.</p><div id="tests"></div></section>
+<section id="options"><div class="heading"><span class="eyebrow">Case and challenge</span><h2>Alternatives</h2></div><div class="grid" id="cards"></div><div class="panel" id="screened" hidden></div></section>
+<section id="stress" class="panel"><div class="toolbar"><div><span class="eyebrow">Sensitivity</span><h2>What changes the result?</h2></div><a href="#overview">View comparison ↑</a></div><p class="small">Each test removes one active row from the current comparison. If several rows are unknown throughout, the last test removes them together. Changed results come first in color, and the matrix marks those rows. Rows that cannot separate the alternatives are left out. Reset changes to restore the original analysis.</p><div id="tests"></div></section>
 <section id="next" class="twocol">
 <div class="panel"><div class="eyebrow">Quality of judgment</div><h2>Assumptions and bias checks</h2><div id="checks"></div></div>
 <div class="panel"><div class="eyebrow">Monitoring</div><h2>Next steps</h2><div id="actions"></div></div>
 </section>
-<footer class="small">Parallax · Offline analysis adapted from Richards J. Heuer, Jr., <i>Psychology of Intelligence Analysis</i>, chapters 6–8 and 10–14. The scoring rules are illustrative. Save scenario downloads the original case and current weights as JSON. No changes are sent anywhere. <a href="#title">Back to top ↑</a></footer>
+<footer class="small">Parallax · Offline analysis adapted from Richards J. Heuer, Jr., <i>Psychology of Intelligence Analysis</i>, chapters 6–8 and 10–14. The scoring rules are illustrative. Save scenario downloads the original case with your weights and ratings as JSON. No changes are sent anywhere. <a href="#title">Back to top ↑</a></footer>
 </main>
+<dialog id="agentDialog" aria-labelledby="agentTitle"><h3 id="agentTitle">Copy this text to your agent</h3><textarea id="agentText" readonly></textarea><form method="dialog"><button>Close</button></form></dialog>
 <script id="data" type="application/json">{"version": 1, "illustrative": true, "mode": "decide", "title": "Clearing the support backlog", "question": "Which intervention should the support team fund for the next six weeks?", "as_of": "2026-04-10", "scope": "Fictional example. A six-person team has 480 open requests and a $12,000 spending cap. Options must start within two weeks. The sample team lead prioritizes near-term capacity, then cost, then start time. Durability and engineering time carry equal, smaller weights.", "judgment": {"summary": "Pilot a rotating specialist shift for two weeks. Keep contractor onboarding ready as a fallback.", "confidence": "moderate", "rationale": "A specialist shift can start immediately and fits the budget. It wins narrowly under the stated priorities. Contractors would clear more tickets, while the proposed self-service work is unlikely to help in the first fortnight.", "caveat": "The estimate comes from one small trial. If shifting specialists delays core work or the budget becomes less important, contractors become more attractive."}, "alternatives": [{"id": "rotation", "label": "Specialist rotation", "case": "An existing specialist can start tomorrow and teach the team how to resolve difficult requests.", "challenge": "Interruptions could create a second backlog for engineering."}, {"id": "contractors", "label": "Short-term contractors", "case": "Two experienced contractors can add the most capacity during the peak.", "challenge": "The quote nearly exhausts the budget. Skills may leave with the contractors."}, {"id": "self-service", "label": "Self-service guides", "case": "Improved guides could prevent repeated requests after the six-week window.", "challenge": "The forecast assumes people find and use the guides. It leaves complex open requests untouched."}], "rows": [{"label": "Extra resolutions per week", "kind": "criterion", "source": "Fictional capacity worksheet \u00b7 April 8", "weight": 5, "ratings": {"rotation": 3, "contractors": 4, "self-service": 1}, "why": "Rotation adds an estimated 50 closures, contractors 75 and guides prevent about 15 new requests. A score of 4 requires at least 70 equivalent resolutions, 3 requires 50, 2 requires 30 and 1 requires 10. This is the team's top priority."}, {"label": "Budget remaining", "kind": "criterion", "source": "Fictional finance estimates \u00b7 April 9", "weight": 4, "ratings": {"rotation": 3, "contractors": 1, "self-service": 4}, "why": "Six-week costs are $4,000, $11,500 and $2,000 respectively. Higher scores preserve a contingency reserve. The lead ranks this second because overtime costs fluctuate."}, {"label": "Time to first impact", "kind": "criterion", "source": "Fictional staffing calendar \u00b7 April 10", "weight": 3, "ratings": {"rotation": 4, "contractors": 3, "self-service": 1}, "why": "The rotation begins tomorrow. Contractors begin on day five. The guides can launch on day twelve. This criterion covers the delay before benefits begin, separate from steady weekly throughput."}, {"label": "Lasting improvement", "kind": "criterion", "source": "Provisional judgment from the fictional team lead", "weight": 2, "ratings": {"rotation": 2, "contractors": 1, "self-service": 4}, "why": "Reusable guides persist after the project. A rotation transfers some knowledge. Contractor coverage ends after six weeks. Benefits after the immediate peak carry a lower weight."}, {"label": "Protection of engineering time", "kind": "criterion", "source": "Fictional allocation plan \u00b7 April 10", "weight": 2, "ratings": {"rotation": 1, "contractors": 4, "self-service": 3}, "why": "The rotation diverts a specialist for two days a week. Contractors use a separate onboarding lead. Guides require two technical reviews. This preference would rise if a release slipped."}], "checks": [{"risk": "One unusually good trial", "test": "The rotation estimate comes from one week. Without the throughput row, self-service guides score highest. Removing the time-to-impact row also favors guides. Track closures over two more weeks and compare the mix of requests."}, {"risk": "Budget preference drives the choice", "test": "Removing the budget row puts contractors ahead. Confirm that retaining a reserve is worth the extra load on engineering."}, {"risk": "A growing queue can hide behind higher output", "test": "No reliable arrival forecast is available. Measure net backlog change as well as completed requests before extending the pilot."}], "actions": [{"action": "Start a two-week rotation with a daily queue count.", "when": "Day 1", "trigger": "If a release-critical task loses its owner, pause the rotation and ask for contractor availability."}, {"action": "Compare incoming requests, closures and reopenings.", "when": "Day 7", "trigger": "If the queue is still growing, check the demand mix and reserve coverage for week three."}, {"action": "Review the pilot against the staffing alternative.", "when": "Day 14", "trigger": "If net backlog reduction stays below 30 per week, switch to contractors if the quote still holds."}]}</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const d=JSON.parse($("data").textContent), decision=d.mode==="decide", alts=d.alternatives;
 const base=d.rows.map(r=>r.weight), weights=[...(d.scenario||base)];
+const baseRatings=d.rows.map(r=>r.ratings), ratings=(d.scenario_ratings||baseRatings).map(r=>({...r}));
+const conflictPoints={fit:0,neutral:0,conflict:1,"strong-conflict":2};
+const ratingName=v=>v===null?"Unknown":String(v).replace("-"," ");
 const esc=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const text=(id,value)=>$(id).textContent=value;
 const block=(heading,content)=>'<div class="block"><h3>'+esc(heading)+'</h3><p>'+esc(content)+'</p></div>';
 const meta={decide:"Decision analysis",diagnose:"Competing hypotheses",forecast:"Forecast",review:"Retrospective review"};
 const total=ws=>ws.reduce((s,w)=>s+w,0);
 const unit=decision?4:1;
-function compare(ws){
+// A rejection lapses when a scenario removes all the evidence behind it.
+const excluded=(a,ws,rs)=>Boolean(a.blocked)||Boolean(a.rejected)&&d.rows.some((r,i)=>ws[i]&&["observation","inference"].includes(r.kind)&&rs[i][a.id]==="strong-conflict");
+const setAside=r=>!decision&&["fit","neutral"].some(v=>Object.values(r).every(x=>x===v));
+const cellEdited=(i,a)=>ratings[i][a.id]!==baseRatings[i][a.id];
+const rowEdited=i=>weights[i]!==base[i]||alts.some(a=>cellEdited(i,a));
+function compare(ws,rs=ratings){
  const sum=total(ws);
  const scores=alts.map(a=>{
   let lo=0,hi=0;
   d.rows.forEach((r,i)=>{
-   const v=r.ratings[a.id],w=ws[i];
+   const v=rs[i][a.id],w=ws[i];
    if(v===null){hi+=unit*w;return}
-   const p=w*(decision?v:Number(v==="conflict"));
+   const p=w*(decision?v:conflictPoints[v]);
    lo+=p;hi+=p;
   });
-  return {a,lo,hi}
+  return {a,lo,hi,out:excluded(a,ws,rs)}
  });
- const active=scores.filter(s=>!s.a.blocked);
+ const active=scores.filter(s=>!s.out);
  let status,leader;
  if(!sum)status="No active rows";
- else if(!active.length)status="All options excluded";
- else if(active.length===1)status="Only one eligible option";
+ else if(!active.length)status=decision?"All options excluded":"All alternatives rejected";
+ else if(active.length===1)status=decision?"Only one eligible option":"Only one not rejected · "+active[0].a.label;
  else{
   leader=active.find(s=>active.every(t=>t===s||(decision?s.lo>t.hi:s.hi<t.lo)));
   status=leader?(decision?"Highest score · ":"Fewest conflict points · ")+leader.a.label:"No clear lead";
+  const best=Math.min(...active.map(s=>s.hi)), weaker=active.filter(s=>s.lo>best);
+  if(!decision&&!leader&&weaker.length)status+=" · Weaker: "+weaker.map(s=>s.a.label).join(", ");
  }
  return {scores,status,leader,sum}
 }
-const original=compare(base);
+const original=compare(base,baseRatings);
 function scoreLabel(s,c){
  if(s.a.blocked)return "Excluded";
  if(!c.sum)return "—";
+ if(s.out)return "Rejected";
  const number=n=>decision?(Math.floor((500*n+c.sum)/(2*c.sum))/10).toFixed(1):String(n);
  return number(s.lo)+(s.hi!==s.lo?"–"+number(s.hi):"")
 }
 function renderBars(c){
- const changed=weights.some((w,i)=>w!==base[i]);
+ const changed=d.rows.some((r,i)=>rowEdited(i));
+ const strong=!decision&&[...ratings,...baseRatings].some(r=>Object.values(r).includes("strong-conflict"));
+ const top=strong?2:unit;
  text("result",c.status);
  $("comparisonNotice").hidden=!changed; text("noticeText",c.status);
- $("reset").disabled=!changed;
+ $("reset").disabled=$("agent").disabled=!changed;
  text("status",changed?"Scenario":"Baseline");
  $("status").classList.toggle("changed",changed);
  text("note",changed?"Original comparison · "+original.status+". The written assessment stays fixed.":"");
  text("count",weights.filter(Boolean).length+" of "+weights.length+" rows active");
  $("bars").innerHTML=c.scores.map((s,i)=>{
   const scale=decision?c.sum:Math.max(c.sum,original.sum);
-  const pct=n=>100*n/(unit*scale);
+  const pct=n=>100*n/(top*scale);
   const score=scoreLabel(s,c);
-  const tick=n=>'<span class="marker" style="left:calc('+100*n/((decision?original.sum:scale)*unit)+'% - 1px)"></span>';
+  const tick=n=>'<span class="marker" style="left:calc('+100*n/((decision?original.sum:scale)*top)+'% - 1px)"></span>';
   const o=original.scores[i];
-  const track=(!c.sum||s.a.blocked)?"":'<div class="track" aria-hidden="true"><span class="fill" style="width:'+pct(s.lo)+'%"></span><span class="unknown" style="left:'+pct(s.lo)+'%;width:'+pct(s.hi-s.lo)+'%"></span>'+tick(o.lo)+(o.hi===o.lo?"":tick(o.hi))+'</div>';
+  const track=(!c.sum||s.out)?"":'<div class="track" aria-hidden="true"><span class="fill" style="width:'+pct(s.lo)+'%"></span><span class="unknown" style="left:'+pct(s.lo)+'%;width:'+pct(s.hi-s.lo)+'%"></span>'+(o.out?"":tick(o.lo)+(o.hi===o.lo?"":tick(o.hi)))+'</div>';
   return '<div class="bar '+(c.leader===s?"leader":"")+'"><div class="spread"><span>'+esc(s.a.label)+'</span><output>'+score+'</output></div>'+track+'</div>'
  }).join("");
 }
 function paintRows(){
- $("head").innerHTML='<tr><th scope="col">'+(decision?"Criterion":"Evidence")+'</th><th scope="col">Weight</th>'+alts.map(a=>'<th class="alt" scope="col">'+esc(a.label)+(a.blocked?'<small>Excluded</small>':'')+'</th>').join("")+'</tr>';
- $("rows").innerHTML=d.rows.map((r,i)=>{
-  const name=esc(r.label), values=alts.map(a=>r.ratings[a.id]);
-  const ratings=values.map(v=>'<td class="score"><span class="rating r'+v+'">'+(v===null?"Unknown":esc(v))+'</span></td>').join("");
+ $("head").innerHTML='<tr><th scope="col">'+(decision?"Criterion":"Evidence")+'</th><th scope="col">Weight</th>'+alts.map(a=>'<th class="alt" scope="col">'+esc(a.label)+(a.blocked?'<small>Excluded</small>':a.rejected?'<small id="out-'+a.id+'">Rejected</small>':'')+'</th>').join("")+'</tr>';
+ const scale=[...(decision?[4,3,2,1,0]:Object.keys(conflictPoints)),null];
+ const options=scale.map(v=>'<option value="'+v+'">'+ratingName(v)+'</option>').join("");
+ const html=d.rows.map((r,i)=>{
+  const name=esc(r.label);
+  const cells=alts.map((a,j)=>'<td class="score" data-label="'+esc(a.label)+'"><select id="cell'+i+'-'+j+'" aria-label="Rating of '+name+' for '+esc(a.label)+'">'+options+'</select></td>').join("");
   const source=r.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.source)+' ↗</a>':esc(r.source);
-  return '<tr id="row'+i+'" class="entry"><td><div class="rowname"><input aria-label="Include '+name+'" type="checkbox" id="on'+i+'"><button aria-expanded="false" aria-controls="detail'+i+'" id="expand'+i+'">'+name+'</button></div><span class="type">'+(decision?'':esc(r.kind)+' · ')+ 'Original weight '+r.weight+'</span></td><td><div class="weight"><input aria-label="Weight for '+name+'" type="range" min="1" max="5" value="'+(weights[i]||base[i])+'" id="weight'+i+'"><output id="value'+i+'"></output></div></td>'+ratings+'</tr><tr hidden id="detail'+i+'" class="extra"><td colspan="'+(alts.length+2)+'"><div><p>'+esc(r.why)+'</p><span class="details">Source · '+source+'</span></div></td></tr>'
- }).join("");
+  return '<tr id="row'+i+'" class="entry"><td><div class="rowname"><input aria-label="Include '+name+'" type="checkbox" id="on'+i+'"><button aria-expanded="false" aria-controls="detail'+i+'" id="expand'+i+'">'+name+'</button></div><span class="type">'+(decision?'':esc(r.kind)+' · ')+ 'Original weight '+r.weight+'</span><span class="swing" id="swing'+i+'" hidden>Swings the result</span></td><td><div class="weight"><input aria-label="Weight for '+name+'" type="range" min="1" max="5" value="'+(weights[i]||base[i])+'" id="weight'+i+'"><output id="value'+i+'"></output></div></td>'+cells+'</tr><tr hidden id="detail'+i+'" class="extra"><td colspan="'+(alts.length+2)+'"><div><p>'+esc(r.why)+'</p><span class="details">Source · '+source+'</span></div></td></tr>'
+ });
+ $("rows").innerHTML=html.filter((_,i)=>!setAside(baseRatings[i])).join("");
+ const aside=html.filter((_,i)=>setAside(baseRatings[i])).join("");
+ $("aside").innerHTML=aside&&'<tr id="asideHead"><th class="asidehead" scope="rowgroup" colspan="'+(alts.length+2)+'">Set aside · no diagnostic value. Each row has the same rating for every alternative.</th></tr>'+aside;
  d.rows.forEach((r,i)=>{
   $("weight"+i).oninput=e=>{weights[i]=Number(e.target.value);refresh()};
   $("on"+i).onchange=e=>{weights[i]=e.target.checked?Number($("weight"+i).value):0;refresh()};
+  alts.forEach((a,j)=>{$("cell"+i+"-"+j).onchange=e=>{
+   const v=e.target.value;
+   ratings[i][a.id]=v==="null"?null:decision?Number(v):v;refresh()
+  }});
   $("expand"+i).onclick=()=>{expand(i,$("expand"+i).getAttribute("aria-expanded")!=="true");filterRows()}
  })
 }
@@ -293,13 +346,14 @@ function filterRows(){
  const mode=$("filter").value;
  let visible=0;
  d.rows.forEach((r,i)=>{
-   const values=Object.values(r.ratings);
-   const show=mode==="all"||(mode==="diff"&&new Set(values).size>1)||(mode==="gaps"&&values.includes(null))||(mode==="changed"&&weights[i]!==base[i]);
+   const values=Object.values(ratings[i]);
+   const show=mode==="all"||(mode==="diff"&&new Set(values).size>1)||(mode==="gaps"&&values.includes(null))||(mode==="changed"&&rowEdited(i));
    if(show)visible++;
    $("row"+i).hidden=!show;
    $("detail"+i).hidden=!show||$("expand"+i).getAttribute("aria-expanded")!=="true"
  });
  $("empty").hidden=visible!==0;
+ if($("asideHead"))$("asideHead").hidden=d.rows.every((r,i)=>!setAside(baseRatings[i])||$("row"+i).hidden);
  text("rowcount",visible+" / "+d.rows.length+" rows shown");
  text("sources",allOpen()?"Hide sources":"Show sources")
 }
@@ -314,16 +368,48 @@ function refresh(){
    $("weight"+i).disabled=!w;
    if(w)$("weight"+i).value=w;
    text("value"+i,w||"Off");
-   $("value"+i).classList.toggle("changed-mark",w!==base[i])
+   $("value"+i).classList.toggle("changed-mark",w!==base[i]);
+   alts.forEach((a,j)=>{
+    const cell=$("cell"+i+"-"+j), v=ratings[i][a.id];
+    cell.value=String(v);cell.className="rating r"+v+(cellEdited(i,a)?" edited":"")
+   })
  });
+ c.scores.forEach(s=>{if(s.a.rejected)$("out-"+s.a.id).hidden=!s.out});
  filterRows();
- $("tests").innerHTML=d.rows.map((r,i)=>{
-  if(!weights[i])return "";
-  const without=compare(weights.map((w,j)=>j===i?0:w));
-  const tag=without.status===c.status?"span":"b";
-  const detail=without.sum?without.scores.filter(s=>!s.a.blocked).map(s=>esc(s.a.label)+" "+scoreLabel(s,without)).join(" · "):"";
-  return '<div class="test"><strong>Without '+esc(r.label)+'</strong><div><'+tag+'>'+esc(without.status)+'</'+tag+'><div class="small">'+detail+'</div></div><button data-test="'+i+'" aria-label="Try without '+esc(r.label)+'">Try it</button></div>'
- }).join("")||"<p>Enable a row to test it.</p>"
+ const active=d.rows.map((_,i)=>i).filter(i=>weights[i]&&!setAside(ratings[i]));
+ const gaps=active.filter(i=>Object.values(ratings[i]).every(v=>v===null));
+ const removals=active.map(i=>[d.rows[i].label,[i]]).concat(gaps.length>1?[["all "+gaps.length+" unknown rows",gaps]]:[]);
+ d.rows.forEach((_,i)=>{$("swing"+i).hidden=true});
+ const tests=removals.map(([name,drop])=>{
+  const without=compare(weights.map((w,j)=>drop.includes(j)?0:w));
+  return {name,drop,without,swings:without.status!==c.status}
+ }).sort((a,b)=>b.swings-a.swings);
+ $("tests").innerHTML=tests.map(({name,drop,without,swings})=>{
+  if(swings&&drop.length===1)$("swing"+drop[0]).hidden=false;
+  const tag=swings?"b":"span";
+  const detail=without.sum?without.scores.filter(s=>!s.out).map(s=>esc(s.a.label)+" "+scoreLabel(s,without)).join(" · "):"";
+  return '<div class="test"><strong>Without '+esc(name)+'</strong><div><'+tag+'>'+esc(without.status)+'</'+tag+'><div class="small">'+detail+'</div></div><button data-test="'+drop+'" aria-label="Try without '+esc(name)+'">Try it</button></div>'
+ }).join("")||"<p>No active row affects the comparison.</p>"
+}
+function savedCase(){
+ const saved={...d,scenario:weights,scenario_ratings:ratings};
+ if(!d.rows.some((r,i)=>alts.some(a=>cellEdited(i,a))))delete saved.scenario_ratings;
+ return saved
+}
+const summary=c=>[c.status,...c.scores.map(s=>s.a.label+" "+scoreLabel(s,c))].join(" · ");
+function agentText(){
+ const changes=d.rows.flatMap((r,i)=>{
+  const row='- Row '+(i+1)+' "'+r.label+'" · ';
+  const weight=weights[i]===base[i]?[]:[row+(weights[i]?"weight "+base[i]+" → "+weights[i]:"removed, weight was "+base[i])];
+  return weight.concat(alts.filter(a=>cellEdited(i,a)).map(a=>row+a.label+" "+ratingName(baseRatings[i][a.id])+" → "+ratingName(ratings[i][a.id])))
+ });
+ const {scenario,scenario_ratings}=savedCase();
+ return ["Use the Parallax skill to reassess this case. "+d.title+" · evidence through "+d.as_of,
+  ...(location.protocol==="file:"?["Case folder · "+decodeURIComponent(location.pathname.replace(/\/[^/]*$/,""))]:[]),
+  "","I tried these changes in the dashboard.",...changes,"My reason (optional) · ","",
+  "Original comparison · "+summary(original),"Comparison now · "+summary(compare(weights)),"",
+  "Check if each change is credible. Tell me if the judgment or the likelihoods should change, and why. If you accept a change, write a revision to a new folder and keep the original.","",
+  "Saved view, only to reproduce these settings",JSON.stringify({scenario,scenario_ratings})].join("\n")
 }
 function setup(){
  document.title=d.title+" · Parallax";
@@ -333,36 +419,56 @@ function setup(){
  text("summary",d.judgment.summary);text("rationale",d.judgment.rationale);
  text("caveat","Key limitation · "+d.judgment.caveat);
  text("context",d.scope);
+ if(d.related){
+  $("related").hidden=false;
+  $("related").innerHTML="Related · "+d.related.map(r=>'<a href="'+esc(r.href)+'">'+esc(r.label)+'</a>').join(" · ")
+ }
+ $("first").innerHTML='<div class="eyebrow">Do first · '+esc(d.actions[0].when)+'</div><p>'+esc(d.actions[0].action)+'</p>';
+ $("likelihood").hidden=decision;
+ $("likelihood").innerHTML='<div class="eyebrow">Judged likelihood</div>'+alts.map(a=>{
+  const [lo,hi]=a.likelihood||[];
+  return '<div class="spread"><span>'+esc(a.label)+'</span><output>'+(a.likelihood?[...new Set([lo,hi])].join("–")+"%":"not stated")+'</output></div>'+(a.likelihood?'<div class="chance" aria-hidden="true"><span style="left:'+lo+'%;width:'+(hi-lo)+'%"></span></div>':'')
+ }).join("");
  text("metric",decision?"Weighted score / 100":"Weighted conflicts");
  $("live").classList.toggle("conflicts",!decision);
  text("matrixTitle",decision?"Tradeoff matrix":"Evidence matrix");
- text("legendText",decision?"0 unacceptable · 1 poor · 2 adequate · 3 good · 4 excellent. Hard exclusions stay in force.":"Fit = compatible · conflict = contradicts · neutral = irrelevant · unknown = unresolved.");
- text("measure",decision?"Higher is better. Unknowns span the possible ratings.":"Lower is better. Bars and original markers use the same point scale. Conflict totals do not measure probabilities.");
- text("how",(decision?"Weighted ratings divided by the maximum possible score, scaled to 100. Unknowns range from 0 to 4. Hard exclusions override scores.":"A conflict adds the active row weight. Fit and neutral add zero. Each unknown could add zero to the full weight. Contradictions need independent review.")+" A lead requires beating every eligible rival across these bounds. The bounds describe missing inputs. They do not measure confidence. The comparison is a sensitivity check on the original judgment.");
+ text("legendText",decision?"0 unacceptable · 1 poor · 2 adequate · 3 good · 4 excellent. Hard exclusions stay in force.":"Fit = compatible · conflict = contradicts · strong conflict = close to ruling it out · neutral = irrelevant · unknown = unresolved.");
+ text("measure",decision?"Higher is better. Unknowns span the possible ratings.":"Lower is better. This is a rough first ranking. Bars and original markers use the same point scale. Conflict totals do not measure probabilities.");
+ text("how",(decision?"Weighted ratings divided by the maximum possible score, scaled to 100. Unknowns range from 0 to 4. Hard exclusions override scores.":"A conflict adds the active row weight. A strong conflict adds it twice. Fit and neutral add zero. Each unknown could add zero to one ordinary conflict. A weaker alternative has more conflict points than a rival whatever the unknowns turn out to be. A rejected alternative leaves the ranking while its strong evidence stays active. Contradictions need independent review.")+" A lead requires beating every eligible rival across these bounds. The bounds describe missing inputs. They do not measure confidence. The comparison is a sensitivity check on the original judgment.");
  if(d.forecast||d.review){
   const f=d.forecast,r=d.review;
   const list=f?[["Event by "+f.deadline,f.event],["Original estimate",f.estimate],["Base rate",f.base_rate],["Resolution",f.resolution]]:[["Contemporaneous record",r.original],["Later outcome",r.outcome],["Lesson",r.lesson]];
   $("extra").hidden=false;
   $("extra").innerHTML="<h2>"+(f?"Forecast record":"Before and after")+'</h2><div class="aux">'+list.map(([k,v])=>'<div><strong>'+esc(k)+'</strong>'+esc(v)+'</div>').join("")+"</div>"
  }
- $("cards").innerHTML=alts.map(a=>'<div class="card panel"><h3>'+esc(a.label)+'</h3>'+(a.blocked?'<p><strong>Excluded · </strong>'+esc(a.blocked)+'</p>':'')+'<p>'+esc(a.case)+'</p><p><strong>Challenge · </strong>'+esc(a.challenge)+'</p></div>').join("");
+ $("cards").innerHTML=alts.map(a=>'<div class="card panel"><h3>'+esc(a.label)+'</h3>'+(a.blocked?'<p><strong>Excluded · </strong>'+esc(a.blocked)+'</p>':'')+(a.rejected?'<p><strong>Rejected · </strong>'+esc(a.rejected)+'</p>':'')+'<p>'+esc(a.case)+'</p><p><strong>Challenge · </strong>'+esc(a.challenge)+'</p></div>').join("");
+ if(d.screened_out){
+  $("screened").hidden=false;
+  $("screened").innerHTML='<div class="eyebrow">Screened out before the comparison</div>'+d.screened_out.map(s=>block(s.label,s.why)).join("")
+ }
  $("checks").innerHTML=d.checks.map(c=>block(c.risk,c.test)).join("");
  $("actions").innerHTML=d.actions.map(a=>'<div class="block"><div class="eyebrow">'+esc(a.when)+'</div><h3>'+esc(a.action)+'</h3><p>'+esc(a.trigger)+'</p></div>').join("");
  $("tests").onclick=e=>{
-  const i=e.target.dataset.test;
-  if(i===undefined)return;
-  weights[Number(i)]=0;refresh();$("overview").scrollIntoView();$("reset").focus({preventScroll:true})
+  const drop=e.target.dataset.test;
+  if(drop===undefined)return;
+  drop.split(",").forEach(i=>{weights[Number(i)]=0});refresh();$("overview").scrollIntoView();$("reset").focus({preventScroll:true})
  };
  $("filter").onchange=filterRows;
  $("sources").onclick=()=>{const on=!allOpen();d.rows.forEach((_,i)=>expand(i,on));filterRows()};
- $("reset").onclick=()=>{weights.splice(0,weights.length,...base);$("filter").value="all";refresh()};
+ $("reset").onclick=()=>{weights.splice(0,weights.length,...base);baseRatings.forEach((r,i)=>Object.assign(ratings[i],r));$("filter").value="all";refresh()};
  $("clear").onclick=()=>$("reset").click();
  $("print").onclick=()=>window.print();
+ $("agent").onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(agentText());
+   text("agent","Copied ✓");setTimeout(()=>text("agent","Copy for agent"),1800)
+  }catch{$("agentText").value=agentText();$("agentDialog").showModal();$("agentText").select()}
+ };
  let scopeOpen=false;
  window.addEventListener("beforeprint",()=>{scopeOpen=$("scope").open;$("scope").open=true});
  window.addEventListener("afterprint",()=>{$("scope").open=scopeOpen});
  $("save").onclick=()=>{
-   const url=URL.createObjectURL(new Blob([JSON.stringify({...d,scenario:weights},null,2)],{type:"application/json"}));
+   const url=URL.createObjectURL(new Blob([JSON.stringify(savedCase(),null,2)],{type:"application/json"}));
    const a=document.createElement("a");a.href=url;a.download="parallax-"+d.mode+"-"+d.as_of+".json";
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)
  };

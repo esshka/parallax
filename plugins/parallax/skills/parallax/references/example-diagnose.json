@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "mode": "diagnose",
+  "title": "Checkout completion fell from 24% to 16%",
+  "question": "How much of the reported drop reflects lost checkouts, and which part of the release should the incident lead investigate first?",
+  "as_of": "2026-04-10",
+  "scope": "Fictional drill using only the supplied notes through 12:00 UTC on 10 April 2026. Compare 09:00–11:00 UTC with the same hours on Friday 3 April. The incident lead needs a triage decision for the next hour. Proposed weights give more influence to independent outcome data than to isolated or poorly observed signals.",
+  "judgment": {
+    "summary": "Investigate missing or delayed completion events first. The dashboard recorded 80 fewer completions while settlements fell by three. A smaller checkout regression could be hidden.",
+    "confidence": "moderate",
+    "rationale": "The ledger and a successful Safari run with no completion event both count against a real decline alone. Reporting loss alone and the combined account still overlap. The likelihood ranges are the drill team's judgment and favor one fault over two.",
+    "caveat": "Settlement times may cover different customers from the recorded starts. If matched checkouts show a substantial decline in payment success, escalate the checkout incident even if tracking also failed."
+  },
+  "alternatives": [
+    {
+      "id": "tracking",
+      "label": "Reporting loss alone",
+      "case": "Successful checkouts generate fewer visible completion events because emission, ingestion or reporting failed or slowed. A near-steady ledger fits this account.",
+      "challenge": "One Safari run cannot establish the scale. Customer outcomes for the exact checkout cohorts remain unknown.",
+      "likelihood": [
+        45,
+        65
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "Reporting loss and real decline",
+      "case": "A defect in the design could affect some customers while successful orders also go unrecorded. Aggregate settlements could mask a smaller or segment-specific decline.",
+      "challenge": "There is no direct report of a failed purchase. A difference of three settlements in a single comparison does not establish a second problem.",
+      "likelihood": [
+        25,
+        45
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "Real decline alone",
+      "case": "The new design could have increased abandonment. Earlier orders settling during this window could conceal the impact even with reliable completion tracking.",
+      "challenge": "A large customer loss is hard to reconcile with almost unchanged settlements if the windows align. The Safari success also lacks the expected event.",
+      "likelihood": [
+        5,
+        15
+      ]
+    },
+    {
+      "id": "outage",
+      "label": "Full checkout outage",
+      "case": "The release could have broken checkout for everyone. This would need an immediate rollback, so it deserves a check even if it seems unlikely.",
+      "challenge": "Customers kept completing orders in two separate systems.",
+      "rejected": "The dashboard recorded 160 completions and the separate payment ledger recorded 235 settlements in the window. A full outage would leave both near zero.",
+      "likelihood": [
+        0,
+        2
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "label": "160 completions vs 240 last Friday, each from 1,000 starts",
+      "kind": "observation",
+      "source": "Drill notes, event dashboard, 10 and 3 April 2026, 09:00–11:00 UTC",
+      "weight": 2,
+      "ratings": {
+        "tracking": "fit",
+        "mixed": "fit",
+        "checkout": "fit",
+        "outage": "strong-conflict"
+      },
+      "why": "Recorded conversion fell eight percentage points, or 33.3% relative to 24%. The first three explanations predict a fall. A full outage would leave almost no completions, so 160 is close to ruling it out. Counts and rates share one source and are counted once. The new library could affect start counts too."
+    },
+    {
+      "label": "235 settled orders vs 238 last Friday",
+      "kind": "observation",
+      "source": "Drill notes, independent payment ledger, 10 and 3 April 2026, 09:00–11:00 UTC",
+      "weight": 4,
+      "ratings": {
+        "tracking": "fit",
+        "mixed": "fit",
+        "checkout": "conflict",
+        "outage": "strong-conflict"
+      },
+      "why": "Settlements fell 1.3%. A real decline as large as the recorded drop would usually move comparable settlements more. A full outage would stop nearly all of them. This independent outcome gets the most weight, tempered by possible settlement delays. The count difference cannot identify which orders lack events."
+    },
+    {
+      "label": "A Safari run reached success without a completion event",
+      "kind": "observation",
+      "source": "Drill notes, single Safari test reported by 12:00 UTC on 10 April 2026",
+      "weight": 1,
+      "ratings": {
+        "tracking": "fit",
+        "mixed": "fit",
+        "checkout": "conflict",
+        "outage": "conflict"
+      },
+      "why": "Reliable tracking should register success. A single trial has little weight because the observation point and wait time are unknown, and the test may share the dashboard’s reporting path. It cannot establish a Safari-wide fault."
+    },
+    {
+      "label": "Checkout design and tracking library deployed together at 09:00",
+      "kind": "observation",
+      "source": "Drill notes, deployment, 10 April 2026, 09:00 UTC",
+      "weight": 1,
+      "ratings": {
+        "tracking": "fit",
+        "mixed": "fit",
+        "checkout": "fit",
+        "outage": "fit"
+      },
+      "why": "Every mechanism is plausible after a joint release. Timing alone cannot identify the responsible change. A single prior Friday provides little information on normal variability or traffic mix."
+    },
+    {
+      "label": "Support reported no incident during intermittent coverage",
+      "kind": "observation",
+      "source": "Drill notes, support status as of 12:00 UTC on 10 April 2026",
+      "weight": 1,
+      "ratings": {
+        "tracking": "neutral",
+        "mixed": "neutral",
+        "checkout": "neutral",
+        "outage": "neutral"
+      },
+      "why": "Customers may abandon silently and reports could go unseen. There is no evidence that support would reliably detect a checkout problem, so silence counts against none of the explanations."
+    },
+    {
+      "label": "One release rarely causes two separate faults",
+      "kind": "assumption",
+      "source": "Unverified premise from the drill team, no incident history supplied",
+      "weight": 1,
+      "ratings": {
+        "tracking": "fit",
+        "mixed": "conflict",
+        "checkout": "fit",
+        "outage": "fit"
+      },
+      "why": "This premise is why reporting loss alone is judged more likely than the combined account, so it belongs in the matrix. It is weak because the design and the library shipped together. Without this row the two accounts tie."
+    },
+    {
+      "label": "Do matched checkout attempts show a drop in payment success?",
+      "kind": "gap",
+      "source": "Missing from the 10 April 2026 drill notes, no linked checkout, payment and event records",
+      "weight": 2,
+      "ratings": {
+        "tracking": null,
+        "mixed": null,
+        "checkout": null,
+        "outage": null
+      },
+      "why": "A comparison with equal follow-up time could separate reporting loss alone from real harm. This unresolved check widens the ranges by two points. Replace the aggregate comparison with the matched result when available to avoid counting the ledger twice."
+    }
+  ],
+  "checks": [
+    {
+      "risk": "Anchoring on the 33.3% headline",
+      "test": "Compare independent outcomes before attributing the decline to the design. Settlements fell 1.3%. If settlement lag makes that comparison unusable, switch off the ledger row. Real decline alone then spans 1–3 conflict points and overlaps both reporting explanations. The outage stays rejected because 160 completions were recorded."
+    },
+    {
+      "risk": "Overgeneralizing the Safari run",
+      "test": "Removing that run leaves real decline alone at 4–6 conflict points, still behind reporting loss alone at 0–2. Removing the ledger and the test together leaves real decline alone and reporting loss alone at 0–2. No browser-specific diagnosis is warranted."
+    },
+    {
+      "risk": "The one-fault premise",
+      "test": "This assumption is the only row that separates the two reporting explanations. Changing its rating to fit makes them tie at 0–2. Matched records should replace it."
+    }
+  ],
+  "actions": [
+    {
+      "action": "Match server-side checkout starts to payment outcomes and completion events for both Fridays. Deduplicate IDs and allow the same time for payments and events to arrive.",
+      "when": "Start now, review by 12:30 UTC",
+      "trigger": "If payment success holds and event coverage falls, prioritize tracking repair. If payment success falls, escalate customer impact and check the design in parallel. Flag incomplete cohorts for another review."
+    },
+    {
+      "action": "Repeat successful test purchases in Safari and a comparison browser. Trace each event from the page through ingestion to the dashboard.",
+      "when": "By 12:30 UTC",
+      "trigger": "If no event leaves the page, isolate the library and success callback. If sent events arrive late or disappear, trace the first failing reporting stage."
+    },
+    {
+      "action": "Compare payment success by browser and design version where available. Review the matched records and test results with the incident lead.",
+      "when": "13:00 UTC on 10 April",
+      "trigger": "If failures reproduce on the new design and clear on the old one, consider reverting the design. If the cohorts are still incomplete, keep customer impact open and set the next check after settlement."
+    }
+  ],
+  "illustrative": true,
+  "screened_out": [
+    {
+      "label": "Fewer visitors",
+      "why": "The question concerns completion after a start. Fewer visitors would lower starts, and both windows recorded 1,000."
+    }
+  ]
+}
