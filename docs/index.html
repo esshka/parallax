@@ -100,8 +100,40 @@
       </div>
     </section>
 
+    <section class="diagnosis" id="diagnosis" aria-labelledby="diagnosis-title">
+      <div class="wrap">
+        <div class="eyebrow"><span>02 / Live diagnosis</span><span>Fictional case</span></div>
+        <div class="demo-intro">
+          <h2 id="diagnosis-title">Drop one fact.<br><em>A suspect returns.</em></h2>
+          <div>
+            <p>Checkout completions fell by a third after a release. Did sales drop, or did tracking break? Switch off a fact to see what it was ruling out.</p>
+            <a href="demo/diagnose/dashboard.html" target="_blank" rel="noopener" class="inline">Explore the full diagnosis <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="control" role="group" aria-labelledby="facts-title">
+            <span class="mono" id="facts-title">Evidence</span>
+            <label class="fact"><input type="checkbox" role="switch" id="fact-completions" checked><span>160 checkouts recorded<small>240 last Friday, from the same 1,000 starts</small></span></label>
+            <label class="fact"><input type="checkbox" role="switch" id="fact-payments" checked><span>235 orders paid<small>238 last Friday, from a separate payment ledger</small></span></label>
+            <label class="fact"><input type="checkbox" role="switch" id="fact-test" checked><span>One test order went untracked<small>A single run in Safari</small></span></label>
+            <p id="reading" role="status">Almost as many orders were paid. A real decline alone is a weak explanation, and a full outage is rejected.</p>
+          </div>
+          <div class="scores">
+            <div class="line"><span class="mono">Conflict points</span><span class="mono">Fewer is better</span></div>
+            <div id="explanations"></div>
+            <p class="fine">The striped part is a question nobody has answered yet. Points count the evidence against an explanation. They are not probabilities.</p>
+          </div>
+        </div>
+        <ul class="gains">
+          <li><strong>A chance for each explanation</strong>The agent judges every one as a range, such as 45–65%, and tells you why.</li>
+          <li><strong>The facts that matter most</strong>The dashboard marks each fact that swings the result.</li>
+          <li><strong>Your changes, back to the agent</strong>Change a rating, select Copy for agent and paste. The agent checks your change against the evidence.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="workflows wrap" id="workflows" aria-labelledby="workflows-title">
-      <div class="eyebrow"><span>02 / Workflows</span><span>Four ways to ask</span></div>
+      <div class="eyebrow"><span>03 / Workflows</span><span>Four ways to ask</span></div>
       <div class="work-inner">
         <div>
           <h2 id="workflows-title">Start with<br><em>a question.</em></h2>
@@ -112,7 +144,6 @@
             <summary>Diagnose <span>What happened?</span></summary>
             <p>Compare competing explanations against the same evidence. Inspect contradictory reports and identify the missing observation that could separate two likely causes.</p>
             <blockquote>Checkout completions fell by a third after a redesign, but settled orders barely changed. How do we tell lost sales from lost tracking events?</blockquote>
-            <p><a class="inline" href="demo/diagnose/dashboard.html" target="_blank" rel="noopener">Explore this diagnosis <span aria-hidden="true">↗</span></a></p>
           </details>
           <details name="mode">
             <summary>Decide <span>What should we do?</span></summary>
@@ -135,7 +166,7 @@
 
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap">
-        <div class="eyebrow"><span>03 / Installation</span><span>Python 3.9+</span></div>
+        <div class="eyebrow"><span>04 / Installation</span><span>Python 3.9+</span></div>
         <div class="install-inner">
           <div>
             <h2 id="install-title">Bring Parallax<br><em>to your agent.</em></h2>
