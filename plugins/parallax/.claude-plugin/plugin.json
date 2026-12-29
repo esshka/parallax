@@ -1,6 +1,6 @@
 {
   "name": "parallax",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "Compare explanations, weigh decisions and test forecasts in an interactive offline dashboard.",
   "author": { "name": "Parallax contributors" }
